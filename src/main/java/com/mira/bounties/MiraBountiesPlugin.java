@@ -71,7 +71,7 @@ public final class MiraBountiesPlugin extends JavaPlugin implements Listener, Ta
             new BountyExpansion().register();
         }
 
-        getLogger().info("MiraBounties v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("MiraBounties v" + getDescription().getVersion() + " enabled with "
                 + bounties.size() + " active target(s) and " + claimHistory.size() + " recorded claim(s).");
     }
 
@@ -712,7 +712,7 @@ public final class MiraBountiesPlugin extends JavaPlugin implements Listener, Ta
     private final class BountyExpansion extends PlaceholderExpansion {
         @Override public String getIdentifier() { return "mirabounties"; }
         @Override public String getAuthor() { return "FiveS"; }
-        @Override public String getVersion() { return getPluginMeta().getVersion(); }
+        @Override public String getVersion() { return getDescription().getVersion(); }
         @Override public boolean persist() { return true; }
 
         @Override
