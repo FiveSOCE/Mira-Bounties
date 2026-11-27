@@ -1,7 +1,7 @@
 name: MiraBounties
 version: ${version}
 main: com.mira.bounties.MiraBountiesPlugin
-api-version: '1.21'
+api-version: '1.18'
 authors: [FiveS]
 description: Persistent player bounty hunting for the Mira plugin ecosystem.
 depend: [Vault, MiraCore]
