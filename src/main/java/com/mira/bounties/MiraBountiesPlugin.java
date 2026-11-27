@@ -735,7 +735,7 @@ public final class MiraBountiesPlugin extends JavaPlugin implements Listener, Ta
             if (params.equalsIgnoreCase("total_posted")) return String.format(Locale.US, "%.2f", totalPosted());
             if (params.equalsIgnoreCase("total_claimed")) return String.format(Locale.US, "%.2f", totalClaimed());
 
-            ClaimRecord last = claimHistory.isEmpty() ? null : claimHistory.getLast();
+            ClaimRecord last = claimHistory.isEmpty() ? null : claimHistory.get(claimHistory.size() - 1);
             if (params.equalsIgnoreCase("last_claim_killer")) return last == null ? "" : last.killerName();
             if (params.equalsIgnoreCase("last_claim_victim")) return last == null ? "" : last.victimName();
             if (params.equalsIgnoreCase("last_claim_value")) return last == null ? "0" : String.format(Locale.US, "%.2f", last.amount());
