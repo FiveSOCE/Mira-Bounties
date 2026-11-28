@@ -1,6 +1,6 @@
 # MiraBounties
 
-Persistent player bounty hunting for the Mira plugin ecosystem.
+MiraBounties is a persistent Vault-backed bounty system for player targets. It supports pooled bounty contributions, confirmation before increasing existing bounties, valid-kill payouts, refunds, hunter rankings, history, and integrations across the Mira ecosystem.
 
 ## Downloads and compatibility
 
@@ -9,23 +9,27 @@ Persistent player bounty hunting for the Mira plugin ecosystem.
 | **Paper 1.18.2** | 17 | `MiraBounties_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Bounties/releases/download/dev-1.18.2/MiraBounties_1.18.2.jar) |
 | **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Browse releases](https://github.com/FiveSOCE/Mira-Bounties/releases) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
-
-**Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
+**Release status:** The Paper 1.18.2 JAR is directly linked above. A direct modern release JAR is not yet verified or published, so the modern row links to releases rather than implying an available download. Compiled compatibility does not guarantee in-game testing. Paper 1.19–1.21.10 is not verified.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Bounties/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Bounties) · [All releases](https://github.com/FiveSOCE/Mira-Bounties/releases)
 
 ## Dependencies and installation
 
-- Paper 1.21.11
-- Java 21
-- Vault
-- A Vault-compatible economy provider
-- PlaceholderAPI optional
-- MiraCore 0.2.0 or newer
-- MiraLeaderboards optional integration
-- MiraNPC optional integration
-- MiraCosmetics optional for centralized audio effects
+**Version compatibility:** Paper **1.18.2** uses Java **17** and the legacy release. The modern line targets **Paper 1.21.11–26.2** with Java 21 as its baseline; the actual modern server may require Java 25. Use only a verified build for your server.
+
+**Safe upgrade:** Never install both builds simultaneously. Back up plugin data before replacing the JAR.
+
+- **Required:** The matching Paper and Java runtime, **Vault**, **MiraCore**, and a Vault-compatible economy provider. The plugin descriptor declares Vault and MiraCore as hard dependencies.
+- **Optional integrations:** PlaceholderAPI, MiraLeaderboards, MiraNPC and MiraCosmetics.
+- **Installation:** Use the MiraCore build matching your server version, back up `plugins/MiraBounties/`, remove old plugin JARs and restart after installing one matching release.
+
+## Permissions
+
+| Permission | Default | Purpose |
+| --- | --- | --- |
+| `mirabounties.use` | Everyone | View bounties, rankings and hunter history. |
+| `mirabounties.post` | Everyone | Post bounties and confirm contributions. |
+| `mirabounties.admin` | OP | Set or clear bounties administratively. |
 
 ## How MiraBounties Works
 
@@ -51,15 +55,6 @@ PlaceholderAPI exposes player bounty/hunter stats, active Top 10 bounty rankings
 | `/bounty admin clear <player>` | `mirabounties.admin` | Clears a player's active bounty. |
 
 Aliases: `/bounties`
-
-## Permissions
-
-| Permission | Default | What it does |
-| --- | --- | --- |
-| `mirabounties.use` | Everyone | Allows normal bounty viewing and use. |
-| `mirabounties.post` | Everyone | Allows posting/contributing money to bounties. |
-| `mirabounties.admin` | OP | Allows administrative bounty management. |
-
 
 ## PlaceholderAPI
 
@@ -94,7 +89,6 @@ Before any money moves, MiraBounties shows the target, existing bounty, amount b
 
 If the bounty disappears, the confirmation expires, or the player's balance is insufficient, nothing is charged.
 
-
 ## Bounty Audio Audiences (0.1.5)
 
 - the player placing/increasing a bounty hears `bounty_placed`
@@ -103,7 +97,6 @@ If the bounty disappears, the confirmation expires, or the player's balance is i
 - large bounty claims use `bounty_claimed_large` server-wide **instead of** the normal contributor claim sound
 
 The bounty hunter is still paid normally, but the standard claim-confirmation sound belongs to the bounty contributors rather than the hunter.
-
 
 ## Large Claim Audio Finalization (0.1.5)
 
