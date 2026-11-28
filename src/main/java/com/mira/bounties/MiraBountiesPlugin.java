@@ -509,7 +509,7 @@ public final class MiraBountiesPlugin extends JavaPlugin implements Listener, Ta
         claimHistory.add(new ClaimRecord(killer.getUniqueId(), killer.getName(), victim.getUniqueId(),
                 victim.getName(), amount, System.currentTimeMillis()));
         int limit = Math.max(100, getConfig().getInt("history-limit", 5000));
-        while (claimHistory.size() > limit) claimHistory.removeFirst();
+        while (claimHistory.size() > limit) claimHistory.remove(0);
     }
 
     private void expireContributions() {
@@ -712,7 +712,7 @@ public final class MiraBountiesPlugin extends JavaPlugin implements Listener, Ta
     private final class BountyExpansion extends PlaceholderExpansion {
         @Override public String getIdentifier() { return "mirabounties"; }
         @Override public String getAuthor() { return "FiveS"; }
-        @Override public String getVersion() { return getDescription().getVersion(); }
+        @Override public String getVersion() { return MiraBountiesPlugin.this.getDescription().getVersion(); }
         @Override public boolean persist() { return true; }
 
         @Override
