@@ -27,7 +27,7 @@ import java.io.IOException;
 import java.text.NumberFormat;
 import java.util.*;
 
-public final class MiraBountiesPlugin extends JavaPlugin implements Listener, TabExecutor, MiraBountiesApi {
+public class MiraBountiesPlugin extends JavaPlugin implements Listener, TabExecutor, MiraBountiesApi {
     private Economy economy;
     private MiraCore core;
     private File dataFile;
@@ -45,7 +45,7 @@ public final class MiraBountiesPlugin extends JavaPlugin implements Listener, Ta
         core = MiraCoreProvider.require();
 
         if (!setupEconomy()) {
-            getLogger().severe("Vault economy provider is required. Disabling MiraBounties.");
+            getLogger().severe("Vault economy provider is required. Disabling ValkyriaBounties.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -71,7 +71,7 @@ public final class MiraBountiesPlugin extends JavaPlugin implements Listener, Ta
             new BountyExpansion().register();
         }
 
-        getLogger().info("MiraBounties v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("ValkyriaBounties v" + getPluginMeta().getVersion() + " enabled with "
                 + bounties.size() + " active target(s) and " + claimHistory.size() + " recorded claim(s).");
     }
 
@@ -668,12 +668,12 @@ public final class MiraBountiesPlugin extends JavaPlugin implements Listener, Ta
 
     private void msg(CommandSender sender, String message) {
         sender.sendMessage(ChatColor.translateAlternateColorCodes('&',
-                getConfig().getString("messages.prefix", "&5&lMira &8>> &r") + message));
+                getConfig().getString("messages.prefix", "&5&lValkyria &8>> &r") + message));
     }
 
     private void broadcast(String message) {
         Bukkit.broadcastMessage(ChatColor.translateAlternateColorCodes('&',
-                getConfig().getString("messages.prefix", "&5&lMira &8>> &r") + message));
+                getConfig().getString("messages.prefix", "&5&lValkyria &8>> &r") + message));
     }
 
     @Override

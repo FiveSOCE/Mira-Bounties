@@ -1,21 +1,21 @@
-# MiraBounties
+# ValkyriaBounties
 
-MiraBounties is a persistent Vault-backed bounty system for player targets. It supports pooled bounty contributions, confirmation before increasing existing bounties, valid-kill payouts, refunds, hunter rankings, history, and integrations across the Mira ecosystem.
+ValkyriaBounties is a persistent Vault-backed bounty system for player targets. It supports pooled bounty contributions, confirmation before increasing existing bounties, valid-kill payouts, refunds, hunter rankings, history, and integrations across the Mira ecosystem.
 
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraBounties_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Bounties/releases/download/dev-1.18.2/MiraBounties_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Browse releases](https://github.com/FiveSOCE/Mira-Bounties/releases) |
+| **Paper 1.18.2** | 17 | `MiraBounties_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Bounties/releases/download/dev-1.18.2/MiraBounties_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaBounties_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Bounties/actions) |
 
-**Release status:** The Paper 1.18.2 JAR is directly linked above. A direct modern release JAR is not yet verified or published, so the modern row links to releases rather than implying an available download. Compiled compatibility does not guarantee in-game testing. Paper 1.19–1.21.10 is not verified.
+**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Bounties/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Bounties) · [All releases](https://github.com/FiveSOCE/Mira-Bounties/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Bounties/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Bounties) · [All releases](https://github.com/FiveSOCE/Valkyria-Bounties/releases)
 
 ## Dependencies and installation
 
-**Version compatibility:** Paper **1.18.2** uses Java **17** and the legacy release. The modern line targets **Paper 1.21.11–26.2** with Java 21 as its baseline; the actual modern server may require Java 25. Use only a verified build for your server.
+**Version compatibility:** Paper **1.18.2** uses Java **17** and the legacy release. The modern line targets **Paper 1.21.11–26.3** with Java 21 as its baseline; the actual modern server may require Java 25. Use only a verified build for your server.
 
 **Safe upgrade:** Never install both builds simultaneously. Back up plugin data before replacing the JAR.
 
@@ -31,11 +31,11 @@ MiraBounties is a persistent Vault-backed bounty system for player targets. It s
 | `mirabounties.post` | Everyone | Post bounties and confirm contributions. |
 | `mirabounties.admin` | OP | Set or clear bounties administratively. |
 
-## How MiraBounties Works
+## How ValkyriaBounties Works
 
 Bounties are persistent money rewards attached to player targets. Multiple players can contribute to the same bounty, with configurable minimum/maximum contribution limits and optional contribution expiry/refunds. When a valid player kill occurs, the accumulated bounty is paid to the killer and removed from the target. High-value posts and claims can be broadcast server-wide. Bounty data is stored in `plugins/MiraBounties/bounties.yml`.
 
-v0.1.1 makes MiraBounties the single bounty authority for the Mira suite. Claims are written to persistent history, hunters accumulate claim counts and money-claimed totals, and `/bounty hunters` plus `/bounty history [player]` expose that data directly. MiraCore records bounty posts/claims/admin changes in the audit trail and awards first-claim/high-value-claim milestones. Expired contribution refunds are now retained for retry if the economy refund fails instead of silently discarding money.
+v0.1.1 makes ValkyriaBounties the single bounty authority for the Mira suite. Claims are written to persistent history, hunters accumulate claim counts and money-claimed totals, and `/bounty hunters` plus `/bounty history [player]` expose that data directly. MiraCore records bounty posts/claims/admin changes in the audit trail and awards first-claim/high-value-claim milestones. Expired contribution refunds are now retained for retry if the economy refund fails instead of silently discarding money.
 
 PlaceholderAPI exposes player bounty/hunter stats, active Top 10 bounty rankings, Top 10 bounty hunters, global posted/claimed totals and the latest claim. The public API exposes active bounty rankings plus hunter claim totals for MiraLeaderboards/MiraNPC integration.
 
@@ -85,7 +85,7 @@ MiraCosmetics audio hooks warn an online bounty target when a bounty is posted a
 
 Players can explicitly increase an already-active bounty with `/bounty add <player> <amount>`.
 
-Before any money moves, MiraBounties shows the target, existing bounty, amount being added and resulting new total. `/bounty confirm` must be used within the configured confirmation window before Vault is asked to withdraw the contribution.
+Before any money moves, ValkyriaBounties shows the target, existing bounty, amount being added and resulting new total. `/bounty confirm` must be used within the configured confirmation window before Vault is asked to withdraw the contribution.
 
 If the bounty disappears, the confirmation expires, or the player's balance is insufficient, nothing is charged.
 
@@ -101,3 +101,7 @@ The bounty hunter is still paid normally, but the standard claim-confirmation so
 ## Large Claim Audio Finalization (0.1.5)
 
 Normal and large bounty claim sounds are mutually exclusive. Normal claims notify online bounty contributors; large claims replace that sound with the single server-wide End Portal celebration so contributors do not hear two claim sounds at once.
+
+## Migration compatibility
+
+Legacy API, permissions, placeholders, milestone IDs and bounty records remain supported. Back up both data directories before migration. Existing data is copied without overwriting files; do not run both JARs.

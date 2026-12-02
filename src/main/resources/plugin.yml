@@ -1,9 +1,10 @@
-name: MiraBounties
+name: ValkyriaBounties
+provides: [MiraBounties]
 version: ${version}
-main: com.mira.bounties.MiraBountiesPlugin
+main: com.valkyria.bounties.ValkyriaBountiesPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: Persistent player bounty hunting for the Mira plugin ecosystem.
+description: Persistent player bounty hunting for the Valkyria plugin ecosystem.
 depend: [Vault, MiraCore]
 softdepend: [PlaceholderAPI, MiraLeaderboards, MiraNPC, MiraCosmetics]
 
@@ -23,3 +24,18 @@ permissions:
   mirabounties.admin:
     default: op
     description: Allows bounty administration.
+
+  valkyriabounties.use:
+    default: false
+    children:
+      mirabounties.use: true
+
+  valkyriabounties.post:
+    default: false
+    children:
+      mirabounties.post: true
+
+  valkyriabounties.admin:
+    default: false
+    children:
+      mirabounties.admin: true
