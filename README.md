@@ -7,9 +7,9 @@ ValkyriaBounties is a persistent Vault-backed bounty system for player targets. 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraBounties_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Bounties/releases/download/dev-1.18.2/MiraBounties_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaBounties_1.21.11-26.3.jar` | [Download modern ValkyriaBounties JAR](https://github.com/FiveSOCE/Valkyria-Bounties/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaBounties_1.21.11-26.3.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaBounties_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Bounties/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaBounties_1.21.11-26.3.jar) |
 
-**Build status:** Modern compatibility jobs, baseline build and release download verification passed in CI. In-game testing remains outstanding.
+**Build status:** Modern build passed ([CI run 47095317019](https://github.com/FiveSOCE/Valkyria-Bounties/actions/runs/47095317019), source `6beb00f`). Published JAR SHA-256: `057a5679857493cb08388a7b1cb042f8d84ba5d669dd6278c05f097d190c0da5`. Live integration testing remains outstanding.
 
 [Legacy source](https://github.com/FiveSOCE/Valkyria-Bounties/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Bounties) · [All releases](https://github.com/FiveSOCE/Valkyria-Bounties/releases)
 
@@ -105,3 +105,9 @@ Normal and large bounty claim sounds are mutually exclusive. Normal claims notif
 ## Migration compatibility
 
 Legacy API, permissions, placeholders, milestone IDs and bounty records remain supported. Back up both data directories before migration. Existing data is copied without overwriting files; do not run both JARs.
+
+## Seasons integration (modern build)
+
+Clears active bounties and pending increases; claim history and lifetime totals retained.
+
+Use only on a disposable staging server until full integration testing passes.
