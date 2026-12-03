@@ -771,4 +771,14 @@ public class MiraBountiesPlugin extends JavaPlugin implements Listener, TabExecu
             }
         }
     }
+
+    public void validateSeasonReset(String target, String season) {
+        if (!"BOUNTIES".equals(target) || season == null || !season.matches("[A-Za-z0-9_-]{1,48}") || !org.bukkit.Bukkit.isPrimaryThread() || !org.bukkit.Bukkit.getOnlinePlayers().isEmpty() || data == null)
+            throw new IllegalStateException("Invalid seasonal reset or active players");
+    }
+
+    public void resetSeasonData(String target, String season) throws Exception {
+        validateSeasonReset(target, season);
+        bounties.clear(); pendingIncreases.clear(); data.set("bounties",null); data.save(dataFile);
+    }
 }
